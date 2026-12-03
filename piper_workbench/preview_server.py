@@ -131,54 +131,54 @@ def _build_default_workspace_zones() -> tuple[WorkspaceZone, ...]:
         ),
         WorkspaceZone(
             zone_id="inner_dead_zone",
-            label="BASE (<14cm)",
+            label="BASE <14cm",
             points_base=inner_dead,
-            color_bgr=(80, 90, 255),
-            thickness=2,
+            color_bgr=(90, 100, 255),
+            thickness=1,
             fill_alpha=0.0,
             closed=False,
-            label_anchor_base=(0.0, 0.0, 0.0),
-            label_offset_px=(-52, -12),
-            label_scale_factor=0.70,
+            label_anchor_base=(-0.14, 0.0, -0.012),
+            label_offset_px=(-42, -22),
+            label_scale_factor=0.68,
         ),
         WorkspaceZone(
             zone_id="desk_usable_zone",
-            label="DESK USABLE ZONE (14-56cm)",
+            label="DESK ZONE (14-56cm)",
             points_base=desk_sector,
-            color_bgr=(245, 225, 50),
+            color_bgr=(245, 220, 60),
             thickness=2,
-            fill_alpha=0.14,
+            fill_alpha=0.07,
             closed=True,
-            outline_dark=True,
-            label_anchor_base=(0.22, -0.05, -0.012),
-            label_offset_px=(-130, 8),
-            label_scale_factor=0.80,
+            outline_dark=False,
+            label_anchor_base=(0.41, -0.34, -0.012),
+            label_offset_px=(8, -6),
+            label_scale_factor=0.72,
         ),
         WorkspaceZone(
             zone_id="dog_parking_zone",
-            label="DOG PARKING BAY",
+            label="DOG BAY",
             points_base=dog_bay,
-            color_bgr=(30, 165, 255),
-            thickness=2,
+            color_bgr=(45, 175, 255),
+            thickness=1,
             fill_alpha=0.0,
             closed=True,
             outline_dark=False,
-            label_anchor_base=(0.52, 0.56, -0.27),
-            label_offset_px=(-75, -10),
-            label_scale_factor=0.78,
+            label_anchor_base=(0.50, 0.65, -0.27),
+            label_offset_px=(-74, -18),
+            label_scale_factor=0.72,
         ),
         WorkspaceZone(
             zone_id="off_desk_drop_zone",
-            label="OFF-DESK DROP (r<=60cm, z=-17cm)",
+            label="DROP ZONE (r<=60cm)",
             points_base=off_desk_crescent,
-            color_bgr=(70, 245, 130),
+            color_bgr=(85, 240, 135),
             thickness=2,
-            fill_alpha=0.16,
+            fill_alpha=0.09,
             closed=True,
-            outline_dark=True,
-            label_anchor_base=(-0.28, 0.42, -0.17),
-            label_offset_px=(-58, -12),
-            label_scale_factor=0.74,
+            outline_dark=False,
+            label_anchor_base=(-0.29, 0.44, -0.17),
+            label_offset_px=(-10, -24),
+            label_scale_factor=0.72,
         ),
     )
 
@@ -204,12 +204,13 @@ PREVIEW_HTML = """<!doctype html>
   .badge.warn { background:#3b260b; color:var(--amber); border-color:#784a10; }
   .badge.err { background:#3f1215; color:#fca5a5; border-color:#7f1d1d; }
   .q-sel { background:#0d1218; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:3px 8px; font-size:12px; }
-  .layout { display:grid; grid-template-columns: minmax(520px, 1.65fr) minmax(300px, 1fr); gap:12px; padding:12px; max-width:1680px; margin:0 auto; }
-  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+  .layout { display:grid; grid-template-columns: minmax(0, 1fr) 365px; gap:14px; padding:12px 16px; max-width:1960px; margin:0 auto; align-items:start; }
+  @media (max-width: 1080px) { .layout { grid-template-columns: 1fr; } }
   .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px; }
-  .video-wrap { background:#000; border-radius:8px; overflow:hidden; min-height:360px; display:flex; align-items:center; justify-content:center; }
-  .video-wrap img, .video-wrap video { width:100%; height:auto; display:block; }
-  .meta-bar { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:8px; font-family:ui-monospace,Consolas,monospace; }
+  .video-wrap { background:#05080c; border-radius:8px; overflow:hidden; aspect-ratio:16/9; max-height:calc(100vh - 118px); width:100%; display:flex; align-items:center; justify-content:center; }
+  .video-wrap img, .video-wrap video { width:100%; height:100%; object-fit:contain; display:block; }
+  .meta-bar { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-top:8px; font-family:ui-monospace,Consolas,monospace; }
+  .chk-lbl { font-size:12px; color:#91a4ba; display:flex; align-items:center; gap:4px; cursor:pointer; user-select:none; }
   h2 { margin:0 0 8px 0; font-size:13px; color:var(--blue); text-transform:uppercase; letter-spacing:0.04em; border-bottom:1px solid var(--border); padding-bottom:5px; }
   .kv { display:grid; grid-template-columns: 105px 1fr; gap:5px 8px; font-size:12.5px; margin-bottom:12px; }
   .k { color:var(--muted); }
@@ -236,11 +237,14 @@ PREVIEW_HTML = """<!doctype html>
         <option value="jpg">单帧JPEG抓拍</option>
       </select>
     </label>
-    <label style="font-size:12px;color:#91a4ba;display:flex;align-items:center;gap:4px">
-      <input type="checkbox" id="zonesChk" checked /> 显示工作分区
+    <label class="chk-lbl">
+      <input type="checkbox" id="zonesChk" checked /> 工作分区
     </label>
-    <label style="font-size:12px;color:#91a4ba;display:flex;align-items:center;gap:4px">
-      <input type="checkbox" id="arucoChk" /> 叠加ArUco
+    <label class="chk-lbl">
+      <input type="checkbox" id="arucoChk" checked /> ArUco
+    </label>
+    <label class="chk-lbl">
+      <input type="checkbox" id="vlmChk" checked /> VLM框(自动淡出)
     </label>
     <label style="font-size:12px;color:#91a4ba">画质:
       <select class="q-sel" id="qSel">
@@ -282,10 +286,10 @@ PREVIEW_HTML = """<!doctype html>
       <div class="k">手眼标定 RMS</div><div class="v" id="calibInfo">-</div>
     </div>
 
-    <div id="arucoSection" style="display:none">
+    <div id="arucoSection" style="display:block;margin-bottom:12px">
       <h2>画面实时 ArUco 码</h2>
       <table>
-        <thead><tr><th>ID</th><th>cam Z (m)</th><th>base_link (x, y, z) m</th></tr></thead>
+        <thead><tr><th>ID</th><th>base_link (m)</th><th>投放状态</th></tr></thead>
         <tbody id="arucoBody"><tr><td colspan="3" style="color:#91a4ba">未检测到 ArUco 码</td></tr></tbody>
       </table>
     </div>
@@ -307,6 +311,7 @@ const modeSel = document.getElementById('modeSel');
 const qSel = document.getElementById('qSel');
 const zonesChk = document.getElementById('zonesChk');
 const arucoChk = document.getElementById('arucoChk');
+const vlmChk = document.getElementById('vlmChk');
 const latMeta = document.getElementById('latMeta');
 
 let activeMode = 'h264';
@@ -394,8 +399,9 @@ async function startH264() {
     try {
       const ar = arucoChk.checked ? '1' : '0';
       const zn = zonesChk.checked ? '1' : '0';
+      const vm = vlmChk.checked ? '1' : '0';
       const tier = qSel.value || 'med';
-      const resp = await fetch(`/stream.mp4?tier=${tier}&aruco=${ar}&zones=${zn}&t=${Date.now()}`, {signal: ctrl.signal, cache: 'no-store'});
+      const resp = await fetch(`/stream.mp4?tier=${tier}&aruco=${ar}&zones=${zn}&vlm=${vm}&t=${Date.now()}`, {signal: ctrl.signal, cache: 'no-store'});
       if (!resp.ok || !resp.body) throw new Error('HTTP ' + resp.status);
       vidEl.play().catch(() => {});
       const reader = resp.body.getReader();
@@ -430,7 +436,8 @@ async function startJpgLoop() {
       const q = qMap[qSel.value] || '88';
       const ar = arucoChk.checked ? '1' : '0';
       const zn = zonesChk.checked ? '1' : '0';
-      const resp = await fetch(`/frame.jpg?q=${q}&aruco=${ar}&zones=${zn}&t=${Date.now()}`, {cache: 'no-store'});
+      const vm = vlmChk.checked ? '1' : '0';
+      const resp = await fetch(`/frame.jpg?q=${q}&aruco=${ar}&zones=${zn}&vlm=${vm}&t=${Date.now()}`, {cache: 'no-store'});
       if (resp.ok) {
         const blob = await resp.blob();
         const url = URL.createObjectURL(blob);
@@ -461,6 +468,7 @@ function startMode(mode) {
 modeSel.addEventListener('change', () => startMode(modeSel.value));
 qSel.addEventListener('change', () => { if (activeMode === 'h264') startMode('h264'); });
 zonesChk.addEventListener('change', () => { if (activeMode === 'h264') startMode('h264'); });
+vlmChk.addEventListener('change', () => { if (activeMode === 'h264') startMode('h264'); });
 arucoChk.addEventListener('change', () => {
   document.getElementById('arucoSection').style.display = arucoChk.checked ? 'block' : 'none';
   if (activeMode === 'h264') startMode('h264');
@@ -527,10 +535,20 @@ function renderStatus(st) {
   if (!markers.length) {
     tbody.innerHTML = '<tr><td colspan="3" style="color:#91a4ba">当前画面未检测到 ArUco 码</td></tr>';
   } else {
-    tbody.innerHTML = markers.map(m =>
-      `<tr><td>ID:${m.id}</td><td>${m.p_cam_m ? m.p_cam_m[2].toFixed(3) : '-'}</td>` +
-      `<td>${m.p_base_m ? '(' + m.p_base_m.map(v => v.toFixed(3)).join(', ') + ')' : '-'}</td></tr>`
-    ).join('');
+    tbody.innerHTML = markers.map(m => {
+      const pb = m.p_base_m;
+      let reachHtml = '<span class="pill pill-idle">-</span>';
+      if (pb) {
+        const r = Math.hypot(pb[0], pb[1]);
+        const inDrop = (pb[0] >= -0.30 && pb[0] <= 0.36 && pb[1] >= 0.35 && pb[1] <= 0.66 && r <= 0.60);
+        const inDesk = (pb[0] >= 0.14 && pb[0] <= 0.56 && pb[1] >= -0.36 && pb[1] <= 0.25 && r >= 0.14 && r <= 0.56);
+        reachHtml = inDrop
+          ? `<span class="pill pill-hold">桌外可达 r=${(r*100).toFixed(0)}cm</span>`
+          : (inDesk ? `<span class="pill pill-move">桌面可达 r=${(r*100).toFixed(0)}cm</span>`
+                    : `<span class="pill pill-fault">超距 r=${(r*100).toFixed(0)}cm</span>`);
+      }
+      return `<tr><td><b>ID:${m.id}</b></td><td>${pb ? '(' + pb.map(v => v.toFixed(2)).join(', ') + ')' : '-'}</td><td>${reachHtml}</td></tr>`;
+    }).join('');
   }
 }
 
@@ -571,6 +589,32 @@ class PreviewRenderer:
         self._cached_jpeg: bytes | None = None
         self._zone_poly_cache_key: tuple[Any, ...] | None = None
         self._zone_poly_cache: list[tuple[WorkspaceZone, Any, tuple[int, int] | None]] = []
+        self._last_vlm_sig: str | None = None
+        self._last_vlm_seen_mono: float = 0.0
+        self._vlm_idle_ttl_s: float = 25.0
+
+    def _resolve_visible_vlm_loc(
+        self,
+        last_loc: dict[str, Any] | None,
+        active: dict[str, Any] | None,
+        *,
+        include_vlm: bool,
+    ) -> dict[str, Any] | None:
+        if not include_vlm or not last_loc or not isinstance(last_loc.get("detection"), dict):
+            return None
+        sig = json.dumps(
+            [last_loc.get("target_object"), last_loc.get("p_base_m"), last_loc["detection"].get("bbox_xyxy")],
+            ensure_ascii=False,
+        )
+        now = time.monotonic()
+        if sig != self._last_vlm_sig:
+            self._last_vlm_sig = sig
+            self._last_vlm_seen_mono = now
+        if active is not None:
+            return last_loc
+        if (now - self._last_vlm_seen_mono) <= self._vlm_idle_ttl_s:
+            return last_loc
+        return None
 
     def _detect_aruco_on_demand(self, frame: Any, seq: int) -> list[dict[str, Any]]:
         if seq == self._last_aruco_seq and seq > 0:
@@ -745,6 +789,7 @@ class PreviewRenderer:
         quality: int | None = None,
         include_aruco: bool = False,
         include_zones: bool = True,
+        include_vlm: bool = True,
     ) -> bytes | None:
         """Render annotated JPEG on demand from the shared latest RGB-D frame."""
         if self.adapter.vision is None or not self.adapter.vision.is_ready():
@@ -756,20 +801,22 @@ class PreviewRenderer:
         q = max(50, min(98, int(quality if quality is not None else self.default_jpeg_quality)))
         state = self.adapter.state()
         active = state.get("active_execution")
+        active_dict = active if isinstance(active, dict) else None
         active_sig = (
-            f"{active.get('operation')}:{active.get('state')}:{active.get('detail')}"
-            if isinstance(active, dict)
+            f"{active_dict.get('operation')}:{active_dict.get('state')}:{active_dict.get('detail')}"
+            if active_dict is not None
             else "IDLE"
         )
         gripper = state.get("gripper") if isinstance(state.get("gripper"), dict) else {}
         g_mm = float(gripper.get("width_m", 0.0)) * 1000.0
         arm_mode = "MOVING" if state.get("moving") else ("HOLD" if (state.get("holding") and state.get("enabled")) else str(state.get("control_mode", "IDLE")))
         vis = state.get("vision") if isinstance(state.get("vision"), dict) else {}
-        last_loc = vis.get("last_localization") if isinstance(vis.get("last_localization"), dict) else None
-        loc_sig = json.dumps(last_loc.get("p_base_m")) if last_loc else "none"
-        cache_key = (seq, q, f"{int(include_aruco)}|{int(include_zones)}|{arm_mode}|{g_mm:.1f}|{active_sig}|{loc_sig}")
+        raw_loc = vis.get("last_localization") if isinstance(vis.get("last_localization"), dict) else None
 
         with self._lock:
+            visible_loc = self._resolve_visible_vlm_loc(raw_loc, active_dict, include_vlm=include_vlm)
+            loc_sig = json.dumps(visible_loc.get("p_base_m")) if visible_loc else "none"
+            cache_key = (seq, q, f"{int(include_aruco)}|{int(include_zones)}|{int(include_vlm)}|{arm_mode}|{g_mm:.1f}|{active_sig}|{loc_sig}")
             if self._cached_key == cache_key and self._cached_jpeg is not None:
                 return self._cached_jpeg
 
@@ -780,8 +827,8 @@ class PreviewRenderer:
                 fps=fps,
                 arm_mode=arm_mode,
                 g_mm=g_mm,
-                active=active if isinstance(active, dict) else None,
-                last_loc=last_loc,
+                active=active_dict,
+                last_loc=visible_loc,
                 markers=markers,
                 zone_polys=zone_polys,
                 quality=q,
@@ -795,6 +842,7 @@ class PreviewRenderer:
         *,
         include_aruco: bool = False,
         include_zones: bool = True,
+        include_vlm: bool = True,
     ) -> tuple[Any, int] | None:
         """Render annotated BGR ndarray on demand for H.264 streaming or JPEG encoding."""
         if self.adapter.vision is None or not self.adapter.vision.is_ready():
@@ -805,13 +853,15 @@ class PreviewRenderer:
 
         state = self.adapter.state()
         active = state.get("active_execution")
+        active_dict = active if isinstance(active, dict) else None
         gripper = state.get("gripper") if isinstance(state.get("gripper"), dict) else {}
         g_mm = float(gripper.get("width_m", 0.0)) * 1000.0
         arm_mode = "MOVING" if state.get("moving") else ("HOLD" if (state.get("holding") and state.get("enabled")) else str(state.get("control_mode", "IDLE")))
         vis = state.get("vision") if isinstance(state.get("vision"), dict) else {}
-        last_loc = vis.get("last_localization") if isinstance(vis.get("last_localization"), dict) else None
+        raw_loc = vis.get("last_localization") if isinstance(vis.get("last_localization"), dict) else None
 
         with self._lock:
+            visible_loc = self._resolve_visible_vlm_loc(raw_loc, active_dict, include_vlm=include_vlm)
             markers = self._detect_aruco_on_demand(frame, seq) if include_aruco else []
             zone_polys = self._projected_zone_polygons(frame) if include_zones else []
 
@@ -820,12 +870,50 @@ class PreviewRenderer:
             fps=fps,
             arm_mode=arm_mode,
             g_mm=g_mm,
-            active=active if isinstance(active, dict) else None,
-            last_loc=last_loc,
+            active=active_dict,
+            last_loc=visible_loc,
             markers=markers,
             zone_polys=zone_polys,
         )
         return img, seq
+
+    @staticmethod
+    def _draw_label_pill(
+        cv2: Any,
+        img: Any,
+        text: str,
+        x: int,
+        y: int,
+        text_bgr: tuple[int, int, int],
+        *,
+        font_scale: float = 0.48,
+        thickness: int = 1,
+        top_margin: int = 44,
+        accent_bgr: tuple[int, int, int] | None = None,
+    ) -> tuple[int, int, int, int]:
+        """Draw a compact, high-contrast dark pill clamped strictly inside the video frame."""
+        h, w = img.shape[:2]
+        (tw, th), baseline = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, font_scale, thickness)
+        pad_x, pad_y = 7, 4
+        pill_w = tw + 2 * pad_x + (3 if accent_bgr is not None else 0)
+        pill_h = th + baseline + 2 * pad_y
+        x0 = max(8, min(w - pill_w - 8, int(x)))
+        y0 = max(top_margin, min(h - pill_h - 6, int(y)))
+        x1 = min(w - 1, x0 + pill_w)
+        y1 = min(h - 1, y0 + pill_h)
+
+        roi = img[y0:y1, x0:x1]
+        if roi.size > 0:
+            bg = roi.copy()
+            bg[:] = (14, 20, 28)
+            cv2.addWeighted(bg, 0.78, roi, 0.22, 0.0, roi)
+            if accent_bgr is not None:
+                cv2.rectangle(img, (x0, y0), (min(x1, x0 + 3), y1), accent_bgr, -1)
+            cv2.rectangle(img, (x0, y0), (x1, y1), (48, 62, 78), 1, cv2.LINE_AA)
+            tx = x0 + pad_x + (3 if accent_bgr is not None else 0)
+            ty = y0 + pad_y + th
+            cv2.putText(img, text, (tx, ty), cv2.FONT_HERSHEY_SIMPLEX, font_scale, text_bgr, thickness, cv2.LINE_AA)
+        return (x0, y0, x1, y1)
 
     def _draw_overlays_bgr(
         self,
@@ -845,38 +933,58 @@ class PreviewRenderer:
 
             img = frame.rgb_bgr.copy()
             h, w = img.shape[:2]
-            font_scale = max(0.48, min(0.75, w / 1280.0 * 0.70))
+            bar_h = 34 if w <= 700 else 38
+            font_scale = max(0.42, min(0.58, w / 1280.0 * 0.54))
 
             if zone_polys:
                 fill_zones = [(z, pts) for z, pts, _ in zone_polys if z.closed and z.fill_alpha > 0.0 and len(pts) >= 3]
                 if fill_zones:
-                    tint = img.copy()
                     for z, pts in fill_zones:
+                        tint = img.copy()
                         cv2.fillPoly(tint, [pts], z.color_bgr)
-                    alpha = max(z.fill_alpha for z, _ in fill_zones)
-                    cv2.addWeighted(tint, alpha, img, 1.0 - alpha, 0.0, img)
+                        cv2.addWeighted(tint, z.fill_alpha, img, 1.0 - z.fill_alpha, 0.0, img)
                 for z, pts, anchor_uv in zone_polys:
                     if z.outline_dark:
                         cv2.polylines(img, [pts], z.closed, (0, 0, 0), z.thickness + 2, cv2.LINE_AA)
                     cv2.polylines(img, [pts], z.closed, z.color_bgr, z.thickness, cv2.LINE_AA)
                     if z.label and anchor_uv is not None:
-                        lbl_scale = font_scale * z.label_scale_factor
-                        tx = max(8, min(w - 280, anchor_uv[0] + z.label_offset_px[0]))
-                        ty = max(56, min(h - 10, anchor_uv[1] + z.label_offset_px[1]))
-                        cv2.putText(img, z.label, (tx, ty), cv2.FONT_HERSHEY_SIMPLEX, lbl_scale, (0, 0, 0), 4, cv2.LINE_AA)
-                        cv2.putText(img, z.label, (tx, ty), cv2.FONT_HERSHEY_SIMPLEX, lbl_scale, z.color_bgr, 2, cv2.LINE_AA)
+                        lbl_scale = max(0.38, font_scale * z.label_scale_factor * 1.18)
+                        self._draw_label_pill(
+                            cv2,
+                            img,
+                            z.label,
+                            anchor_uv[0] + z.label_offset_px[0],
+                            anchor_uv[1] + z.label_offset_px[1],
+                            z.color_bgr,
+                            font_scale=lbl_scale,
+                            thickness=1,
+                            top_margin=bar_h + 6,
+                            accent_bgr=z.color_bgr,
+                        )
 
             for m in markers:
                 pts = np.array(m["corners"], dtype=np.int32)
-                cv2.polylines(img, [pts], True, (255, 220, 0), 2, cv2.LINE_AA)
+                cv2.polylines(img, [pts], True, (255, 220, 40), 2, cv2.LINE_AA)
                 u, v = int(round(m["u_px"])), int(round(m["v_px"]))
-                cv2.drawMarker(img, (u, v), (0, 255, 255), cv2.MARKER_CROSS, 12, 2, cv2.LINE_AA)
-                lbl = f"ID:{m['id']}" + (f" Z={m['p_cam_m'][2]:.3f}m" if m["p_cam_m"] else "")
-                cv2.putText(img, lbl, (max(6, u - 45), max(38, v - 14)), cv2.FONT_HERSHEY_SIMPLEX, font_scale, (255, 220, 0), 2, cv2.LINE_AA)
+                cv2.drawMarker(img, (u, v), (0, 235, 255), cv2.MARKER_CROSS, 10, 1, cv2.LINE_AA)
                 if m["p_base_m"] is not None:
                     bx, by, bz = m["p_base_m"]
-                    blbl = f"B({bx:+.3f},{by:+.3f},{bz:+.3f})"
-                    cv2.putText(img, blbl, (max(6, u - 70), min(h - 10, v + 24)), cv2.FONT_HERSHEY_SIMPLEX, font_scale * 0.9, (0, 220, 255), 2, cv2.LINE_AA)
+                    lbl = f"ID:{m['id']} ({bx:+.2f},{by:+.2f},{bz:+.2f})m"
+                else:
+                    lbl = f"ID:{m['id']}"
+                y_bot = int(pts[:, 1].max()) + 6
+                self._draw_label_pill(
+                    cv2,
+                    img,
+                    lbl,
+                    u - 78,
+                    y_bot,
+                    (110, 235, 255),
+                    font_scale=font_scale * 0.84,
+                    thickness=1,
+                    top_margin=bar_h + 6,
+                    accent_bgr=(255, 220, 40),
+                )
 
             if last_loc and isinstance(last_loc.get("detection"), dict):
                 det = last_loc["detection"]
@@ -886,23 +994,34 @@ class PreviewRenderer:
                     x1, y1 = max(0, min(w - 1, x1)), max(0, min(h - 1, y1))
                     x2, y2 = max(0, min(w - 1, x2)), max(0, min(h - 1, y2))
                     if x2 > x1 and y2 > y1:
-                        cv2.rectangle(img, (x1, y1), (x2, y2), (40, 235, 90), 2, cv2.LINE_AA)
+                        cv2.rectangle(img, (x1, y1), (x2, y2), (70, 240, 115), 2, cv2.LINE_AA)
                         u = int(round(float(det.get("u_px", 0.5 * (x1 + x2)))))
                         v = int(round(float(det.get("v_px", 0.5 * (y1 + y2)))))
-                        cv2.drawMarker(img, (u, v), (40, 235, 90), cv2.MARKER_CROSS, 16, 2, cv2.LINE_AA)
+                        cv2.drawMarker(img, (u, v), (70, 240, 115), cv2.MARKER_CROSS, 12, 1, cv2.LINE_AA)
                         raw_target = str(last_loc.get("target_object", "")).strip()
-                        ascii_target = raw_target if (raw_target and raw_target.isascii()) else "VLM target"
-                        d_lbl = f"{ascii_target} ({float(det.get('confidence', 0.0)):.2f})"
-                        cv2.putText(img, d_lbl, (x1, max(40, y1 - 8)), cv2.FONT_HERSHEY_SIMPLEX, font_scale, (40, 235, 90), 2, cv2.LINE_AA)
+                        ascii_target = raw_target if (raw_target and raw_target.isascii()) else "VLM"
                         pb = last_loc.get("p_base_m")
                         if isinstance(pb, list) and len(pb) == 3:
-                            p_lbl = f"p_base=({pb[0]:+.3f},{pb[1]:+.3f},{pb[2]:+.3f})m"
-                            cv2.putText(img, p_lbl, (x1, min(h - 10, y2 + 22)), cv2.FONT_HERSHEY_SIMPLEX, font_scale * 0.9, (120, 255, 160), 2, cv2.LINE_AA)
+                            vlm_lbl = f"{ascii_target} {float(det.get('confidence', 0.0))*100:.0f}% ({pb[0]:+.2f},{pb[1]:+.2f},{pb[2]:+.2f})m"
+                        else:
+                            vlm_lbl = f"{ascii_target} {float(det.get('confidence', 0.0))*100:.0f}%"
+                        lbl_y = (y1 - 26) if y1 > (bar_h + 32) else (y2 + 6)
+                        self._draw_label_pill(
+                            cv2,
+                            img,
+                            vlm_lbl,
+                            x1,
+                            lbl_y,
+                            (130, 255, 165),
+                            font_scale=font_scale * 0.84,
+                            thickness=1,
+                            top_margin=bar_h + 6,
+                            accent_bgr=(70, 240, 115),
+                        )
 
-            bar_h = 34 if w <= 700 else 40
             overlay = img.copy()
-            cv2.rectangle(overlay, (0, 0), (w, bar_h), (15, 20, 28), -1)
-            cv2.addWeighted(overlay, 0.72, img, 0.28, 0.0, img)
+            cv2.rectangle(overlay, (0, 0), (w, bar_h), (14, 20, 28), -1)
+            cv2.addWeighted(overlay, 0.80, img, 0.20, 0.0, img)
 
             exec_txt = "IDLE"
             if active is not None:
@@ -910,8 +1029,8 @@ class PreviewRenderer:
                 safe_detail = raw_detail if raw_detail.isascii() else str(active.get("state", "RUNNING"))
                 exec_txt = f"{active.get('operation', '')} | {safe_detail}"
             hud = f"{frame.source} {w}x{h} {fps:.1f}fps | ARM:{arm_mode} | Gripper:{g_mm:.1f}mm | {exec_txt}"
-            hud_color = (70, 235, 120) if arm_mode == "HOLD" else ((60, 200, 255) if arm_mode == "MOVING" else (210, 220, 230))
-            cv2.putText(img, hud[:120], (10, int(bar_h * 0.68)), cv2.FONT_HERSHEY_SIMPLEX, font_scale * 0.92, hud_color, 1, cv2.LINE_AA)
+            hud_color = (90, 240, 140) if arm_mode == "HOLD" else ((80, 210, 255) if arm_mode == "MOVING" else (215, 225, 235))
+            cv2.putText(img, hud[:120], (12, int(bar_h * 0.68)), cv2.FONT_HERSHEY_SIMPLEX, font_scale * 0.92, hud_color, 1, cv2.LINE_AA)
             return img
         except ImportError:
             return frame.rgb_bgr
@@ -1048,10 +1167,12 @@ class PiperPreviewHandler(BaseHTTPRequestHandler):
                     quality = None
             inc_aruco = qs.get("aruco", ["0"])[0] in {"1", "true", "yes"}
             inc_zones = qs.get("zones", ["1"])[0] not in {"0", "false", "no"}
+            inc_vlm = qs.get("vlm", ["1"])[0] not in {"0", "false", "no"}
             jpg = self.server.renderer.render_jpeg(
                 quality=quality,
                 include_aruco=inc_aruco,
                 include_zones=inc_zones,
+                include_vlm=inc_vlm,
             )
             if jpg is None:
                 body = json.dumps({"error": "camera frame unavailable"}).encode("utf-8")
@@ -1095,6 +1216,7 @@ class PiperPreviewHandler(BaseHTTPRequestHandler):
         qs = parse_qs(raw_query)
         inc_aruco = qs.get("aruco", ["0"])[0] in {"1", "true", "yes"}
         inc_zones = qs.get("zones", ["1"])[0] not in {"0", "false", "no"}
+        inc_vlm = qs.get("vlm", ["1"])[0] not in {"0", "false", "no"}
         tier = qs.get("tier", ["med"])[0]
         tier_cfg = {
             "low": ("23", "1500k", "600k"),
@@ -1103,7 +1225,7 @@ class PiperPreviewHandler(BaseHTTPRequestHandler):
         }.get(tier, ("18", "4000k", "1500k"))
         crf_val, maxrate_val, bufsize_val = tier_cfg
 
-        first = self.server.renderer.render_bgr(include_aruco=inc_aruco, include_zones=inc_zones)
+        first = self.server.renderer.render_bgr(include_aruco=inc_aruco, include_zones=inc_zones, include_vlm=inc_vlm)
         if first is None:
             body = json.dumps({"error": "camera frame unavailable"}).encode("utf-8")
             self.send_response(HTTPStatus.SERVICE_UNAVAILABLE)
@@ -1177,7 +1299,7 @@ class PiperPreviewHandler(BaseHTTPRequestHandler):
             period = 1.0 / 30.0
             try:
                 while not stop_feed.is_set() and proc.poll() is None:
-                    res = self.server.renderer.render_bgr(include_aruco=inc_aruco, include_zones=inc_zones)
+                    res = self.server.renderer.render_bgr(include_aruco=inc_aruco, include_zones=inc_zones, include_vlm=inc_vlm)
                     if res is not None:
                         bgr, _ = res
                         if bgr.shape[0] == h and bgr.shape[1] == w:
