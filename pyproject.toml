@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "piper-workbench"
+version = "0.1.0"
+description = "Standalone AgileX PiPER 6-DoF kinematics, DLS IK, 3-D zoned safety geofence, Orbbec Gemini 336L RGB-D/VLM vision, and read-only H.264 preview toolkit."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+vision = [
+    "numpy>=1.24",
+    "opencv-python-headless>=4.8",
+]
+hardware = [
+    "piper_sdk>=0.4",
+    "python-can>=4.3",
+]
+dev = [
+    "pytest>=7.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["piper_workbench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
