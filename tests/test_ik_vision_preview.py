@@ -187,3 +187,51 @@ def test_standalone_readonly_preview_server_renders_curved_zones_and_blocks_muta
         preview.shutdown()
         preview.server_close()
         vision.stop()
+
+
+def test_vlm_detector_parses_bbox_1000_and_ccw_pinch_yaw(monkeypatch: pytest.MonkeyPatch) -> None:
+    pytest.importorskip("numpy")
+    pytest.importorskip("cv2")
+    from piper_workbench.vision.detector import OpenAICompatVlmDetector
+
+    captured: dict[str, Any] = {}
+
+    class _FakeResp:
+        def __enter__(self) -> "_FakeResp":
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            return None
+
+        def read(self) -> bytes:
+            return json.dumps(
+                {
+                    "choices": [
+                        {
+                            "message": {
+                                "content": '{"found": true, "bbox_1000": [400, 300, 600, 500], "yaw_deg": 57.0, "confidence": 0.98}'
+                            }
+                        }
+                    ]
+                }
+            ).encode("utf-8")
+
+    def _fake_urlopen(req: urllib.request.Request, timeout: float = 0.0) -> _FakeResp:
+        captured["body"] = json.loads(req.data.decode("utf-8"))  # type: ignore[union-attr]
+        return _FakeResp()
+
+    monkeypatch.setattr(urllib.request, "urlopen", _fake_urlopen)
+    cam = MockRgbdCamera(width=1280, height=720)
+    cam.connect()
+    try:
+        frame = cam.capture()
+    finally:
+        cam.close()
+
+    det = OpenAICompatVlmDetector(base_url="http://127.0.0.1:9999/v1", model="mock-vlm").detect(frame, "red box")
+    assert det is not None
+    assert det.u_px == pytest.approx(640.0, abs=1.0)
+    assert det.v_px == pytest.approx(288.0, abs=1.0)
+    assert det.yaw_rad == pytest.approx(math.radians(57.0), abs=1e-4)
+    prompt_text = captured["body"]["messages"][0]["content"][0]["text"]
+    assert "+45 = bottom-left to top-right" in prompt_text

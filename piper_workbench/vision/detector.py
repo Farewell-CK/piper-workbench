@@ -296,7 +296,10 @@ class OpenAICompatVlmDetector:
             "IMPORTANT: bbox_1000 must be a tight box around ONLY the target object using "
             "[xmin, ymin, xmax, ymax] (horizontal X first, vertical Y second), each in [0, 1000] "
             "where (0,0) is top-left and (1000,1000) is bottom-right. "
-            "yaw_deg is the orientation in degrees of the narrow grasp axis for a parallel gripper (0 if round). "
+            "yaw_deg (in [-90, 90]) is the angle of the NARROW pinch axis connecting the two opposite "
+            "long sides where parallel gripper fingers should close: "
+            "0 = horizontal left-right, +45 = bottom-left to top-right, "
+            "-45 = top-left to bottom-right, 90 = vertical top-bottom (0 if round). "
             'If the object is not visible, return {"found": false}.'
         )
         payload = {
